@@ -20,7 +20,7 @@
 		"noUnusedParameters": true, //若有未使用的参数则抛错
 		"noFallthroughCasesInSwitch": true, //报告switch语句的fallthrough错误
 
-		"baseUrl": "",
+		"baseUrl": ".",
 		"paths": {
 			"@/*": ["./src/*"] // 此处映射是相对于"baseUrl"
 		}

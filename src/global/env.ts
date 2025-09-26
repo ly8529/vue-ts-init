@@ -11,7 +11,7 @@ export const ENV = {
 // 测试环境
 export const ENV_DEV = {
 	...ENV,
-	APP_API_BASE: 'http://10.10.24.58:3001',
+	APP_API_BASE: '/api',
 	IS_DEV: 'true',
 	NODE_ENV: 'development',
 	IS_TEST: 'true',

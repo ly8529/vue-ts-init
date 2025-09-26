@@ -20,7 +20,7 @@ const $api = {
 	},
 
 	async test(): Promise<AxiosResponse> {
-		const res = await request.get('/test')
+		const res = await request.get('test')
 		return res
 	},
 }

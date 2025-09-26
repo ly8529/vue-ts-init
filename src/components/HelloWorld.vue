@@ -22,12 +22,12 @@ import $api from '@/service/request'
 import i18n, { $i18n, setCurSystemLang } from '@/global/i18n'
 import { SystemLang } from '@/global/enum'
 
-$api.get('/test').then(res => {
-	console.info('res:', res)
-})
-$api.test().then(res => {
-	console.info('res:', res)
-})
+// $api.get('/test').then(res => {
+// 	console.info('res:', res)
+// })
+// $api.test().then(res => {
+// 	console.info('res:', res)
+// })
 const store = useStore()
 
 function addBtn() {

@@ -15,9 +15,14 @@ function createRequestInstance(url: string): AxiosInstance {
 //创建一个axios实例
 const request = createRequestInstance(getProcessEnv('APP_API_BASE') || '')
 
-//伪方法 具体根据业务逻辑实现
+// 仅在客户端读取 token，服务端返回空字符串以避免 SSR 崩溃
 const getToken = () => {
-	return localStorage.token || ''
+	if (typeof window === 'undefined') return ''
+	try {
+		return (window as any).localStorage?.token || ''
+	} catch {
+		return ''
+	}
 }
 //请求拦截器
 request.interceptors.request.use(config => {
@@ -33,6 +38,8 @@ request.interceptors.request.use(config => {
 })
 
 export function noAuthAction() {
+	// SSR 环境不做路由跳转，避免在服务端触发 `useRouter()` 错误
+	if (typeof window === 'undefined') return
 	const router = useRouter()
 	//退出登录
 	router.push({
